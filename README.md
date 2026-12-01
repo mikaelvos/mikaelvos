@@ -1,36 +1,56 @@
-# Hello World 🌍
+# sv
 
-## Who am I?
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-My name is Mika, I'm currently a first year student at my university, learning all about Information and Communication Technologies (ICT)  
-I go by He/Him or They/Them pronouns and I prefer dogs over cats 🐕  
+## Creating a project
 
-## What brought me here?
+If you're seeing this, you've probably already done this step. Congrats!
 
-This GitHub profile was initially created purely for the projects related to this course, but as was only natural I've sort of fallen in love with it and will be using this page for personal projects, too.
+```sh
+# create a new project
+npx sv create my-app
+```
 
-## What am I working on?
+To recreate this project with the same configuration:
 
-As mentioned above, most of the comomits here will be related to me working on projects for Uni, but perhaps you'll see creative projects pop up too. 
+```sh
+# recreate this project
+npx sv@1.7.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit,component" tailwindcss="plugins:typography,forms" --install npm .
+```
 
-Here's a list of languages and Frameworks I've been familiarizing myself with so far, though!
+## Adding features
 
-### Languages I have aqquaintance with:
-- HTML
-- CSS
-- JavaScript
-- TypeScript
-- PHP
-- Java
-- Python
+Add features to your project with `sv add`:
 
-### Frameworks:
-- Laravel
-- TailwindCSS
-- BulmaCSS
+```sh
+npx sv add
+```
 
-## What do I hope to learn?
+For example, to add Tailwind CSS:
 
-Front-End developing is currently really interesting to me. I want to learn to work with more frameworks to bring my ideas to life within websites and projects.
+```sh
+npx sv add tailwindcss
+```
 
-### I look forward to working with you all! ✨
+## Developing
+
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+
+```sh
+npm run dev
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
+```
+
+## Building
+
+To create a production version of your app:
+
+```sh
+npm run build
+```
+
+You can preview the production build with `npm run preview`.
+
+> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
